@@ -12,7 +12,9 @@ import {
   FiX,
   FiZap,
 } from 'react-icons/fi'
-import Reveal from '../components/ui/Reveal'
+import Button from '../components/ui/Button'
+import { Link, useSearchParams } from 'react-router-dom'
+import { topics } from '../data/docsTopics'
 
 const groups = [
   {
@@ -139,7 +141,7 @@ function DocsSearch({ value, onChange, inputRef, compact = false, onResult }) {
       </label>
 
       {value.trim() && (
-        <div className="docs-search-results" role="listbox">
+        <div className="docs-search-results" data-lenis-prevent role="listbox">
           {results.length ? results.map(item => (
             <a
               href="#"
@@ -168,8 +170,11 @@ function DocsSearch({ value, onChange, inputRef, compact = false, onResult }) {
   )
 }
 
-function DocsNavigation({ onNavigate, mobile = false }) {
-  const [expanded, setExpanded] = useState(0)
+function DocsNavigation({ onNavigate, selected, mobile = false }) {
+  const [expanded, setExpanded] = useState(() => Math.max(0, groups.findIndex(group => group.links.includes(selected))))
+  useEffect(() => {
+    setExpanded(Math.max(0, groups.findIndex(group => group.links.includes(selected))))
+  }, [selected])
 
   return (
     <nav className={mobile ? 'docs-nav docs-nav--mobile' : 'docs-nav'} aria-label="Documentation topics">
@@ -198,12 +203,13 @@ function DocsNavigation({ onNavigate, mobile = false }) {
             <div className="docs-nav__links" aria-hidden={mobile ? !isOpen : undefined}>
               {group.links.map(link => (
                 <a
-                  href="#"
+                  href={`?topic=${encodeURIComponent(link)}`}
                   key={link}
+                  aria-current={selected === link ? "page" : undefined}
                   tabIndex={mobile && !isOpen ? -1 : undefined}
                   onClick={event => {
                     event.preventDefault()
-                    onNavigate?.()
+                    onNavigate?.(link)
                   }}
                 >
                   <span>{link}</span>
@@ -219,6 +225,35 @@ function DocsNavigation({ onNavigate, mobile = false }) {
 }
 
 export default function Docs() {
+  const [params, setParams] = useSearchParams()
+  const requested = params.get("topic")
+  const selected = Object.hasOwn(topics, requested) ? requested : "What is BugNerve?"
+  const selectedGroup = groups.find(group => group.links.includes(selected))
+  const flatTopics = groups.flatMap(group => group.links)
+  const selectedIndex = flatTopics.indexOf(selected)
+  const articleRef = useRef(null)
+  const sidebarRef = useRef(null)
+  useEffect(() => {
+    const sidebar = sidebarRef.current
+    const active = sidebar?.querySelector("[aria-current=page]")
+    if (!sidebar || !active) return
+    const bounds = sidebar.getBoundingClientRect(), row = active.getBoundingClientRect()
+    if (row.top < bounds.top || row.bottom > bounds.bottom) {
+      sidebar.scrollTop += row.top - bounds.top - Math.max(0, (sidebar.clientHeight - row.height) / 2)
+    }
+  }, [selected])
+  const navigateTopic = (link) => {
+    setParams(link === "What is BugNerve?" ? {} : {topic: link})
+    setQuery("")
+    closeMobileNav()
+    requestAnimationFrame(() => {
+      const article = articleRef.current
+      if (!article) return
+      if (window.__bnLenis) window.__bnLenis.scrollTo(article, {offset: -100, force: true, immediate: true})
+      else article.scrollIntoView({block: "start"})
+      article.focus({preventScroll: true})
+    })
+  }
   const [mobileOpen, setMobileOpen] = useState(false)
   const [query, setQuery] = useState('')
   const [drawerQuery, setDrawerQuery] = useState('')
@@ -271,6 +306,7 @@ export default function Docs() {
     <div
       className={`docs-mobile-drawer ${mobileOpen ? 'is-open' : ''}`}
       aria-hidden={!mobileOpen}
+      inert={!mobileOpen}
       onMouseDown={event => {
         if (event.currentTarget === event.target) closeMobileNav()
       }}
@@ -295,18 +331,18 @@ export default function Docs() {
             onChange={setDrawerQuery}
             inputRef={drawerSearchRef}
             compact
-            onResult={closeMobileNav}
+            onResult={item => navigateTopic(item.link)}
           />
         </div>
 
         <div className="docs-mobile-drawer__body" data-lenis-prevent data-lenis-prevent-wheel data-lenis-prevent-touch>
           <div className="docs-mobile-drawer__caption">Browse by category</div>
-          <DocsNavigation mobile onNavigate={closeMobileNav} />
+          <DocsNavigation mobile selected={selected} onNavigate={navigateTopic} />
         </div>
 
         <div className="docs-mobile-drawer__footer">
           <span>Can’t find it?</span>
-          <a href="#" onClick={event => event.preventDefault()}>Ask the team <FiChevronRight /></a>
+          <Link to="/contact" onClick={closeMobileNav}>Ask the team <FiChevronRight /></Link>
         </div>
       </aside>
     </div>
@@ -315,13 +351,13 @@ export default function Docs() {
   return (
     <section className="docs-page">
       <div className="container docs-page__header">
-        <Reveal direction="up">
+        <div className="docs-header-content">
           <div className="eyebrow"><span className="eyebrow__dot" />Documentation</div>
           <h1>Understand BugNerve from workflow to integration.</h1>
           <p>Product documentation for the public prototype. Search, browse concepts, and follow the same terminology used by the application.</p>
 
           <div className="docs-toolbar">
-            <DocsSearch value={query} onChange={setQuery} inputRef={searchRef} />
+            <DocsSearch value={query} onChange={setQuery} inputRef={searchRef} onResult={item => navigateTopic(item.link)} />
             <button className="docs-mobile-trigger" type="button" onClick={openMobileNav}>
               <span className="docs-mobile-trigger__icon"><FiMenu /></span>
               <span className="docs-mobile-trigger__copy">
@@ -331,20 +367,24 @@ export default function Docs() {
               <FiChevronRight className="docs-mobile-trigger__arrow" />
             </button>
           </div>
-        </Reveal>
+        </div>
       </div>
 
       <div className="container docs-layout">
         <aside className="docs-sidebar">
           <div className="docs-sidebar__sticky">
             <div className="docs-sidebar__label">Browse documentation</div>
-            <DocsNavigation />
+            <div className="docs-sidebar__scroll" ref={sidebarRef} data-lenis-prevent data-lenis-prevent-wheel data-lenis-prevent-touch tabIndex={0} aria-label="Scrollable documentation topics">
+              <DocsNavigation selected={selected} onNavigate={navigateTopic} />
+            </div>
+            <div className="docs-sidebar__hint">{flatTopics.length} topics · Scroll to browse</div>
           </div>
         </aside>
 
-        <main>
-          <Reveal direction="right">
-            <article className="docs-article">
+        <div className="docs-content">
+            <article className="docs-article" ref={articleRef} tabIndex={-1}>
+              <div className="docs-breadcrumb"><Link to="/docs" onClick={event => {event.preventDefault(); navigateTopic("What is BugNerve?")}}>Documentation</Link><FiChevronRight/><span>{selectedGroup.title}</span></div>
+              {selected === "What is BugNerve?" ? <>
               <span className="docs-chip"><FiBookOpen /> Overview</span>
               <h2>BugNerve in one workflow</h2>
               <p>BugNerve is an AI-assisted bug triage and developer intelligence platform. Testers report bugs, AI produces recommendations, Team Leaders review those recommendations, Developers resolve assigned issues, and Testers verify the result.</p>
@@ -381,9 +421,20 @@ export default function Docs() {
                 <div><span>02</span><strong>Then learn the AI layer</strong><p>Severity, priority, component, duplicate and developer ranking.</p></div>
                 <div><span>03</span><strong>Finish with integrations</strong><p>GitHub, GitLab and Jira connect engineering context to BugNerve.</p></div>
               </div>
+              </> : <>
+                <span className="docs-chip"><FiBookOpen /> {selectedGroup.title}</span>
+                <h2>{selected}</h2>
+                <p className="docs-topic-lead">{topics[selected][0]}</p>
+                <div className="docs-callout"><FiZap/><div><strong>Explore the prototype</strong><p>{topics[selected][1]}</p></div></div>
+                <Button href={topics[selected][2]}>Open related screen</Button>
+                <p className="docs-topic-note">This guide describes the proposed BugNerve workflow and the frontend demo, not a live backend.</p>
+              </>}
+              <div className="docs-pagination">
+                {selectedIndex > 0 && <button onClick={() => navigateTopic(flatTopics[selectedIndex - 1])}><small>Previous topic</small><strong>← {flatTopics[selectedIndex - 1]}</strong></button>}
+                {selectedIndex < flatTopics.length - 1 && <button onClick={() => navigateTopic(flatTopics[selectedIndex + 1])}><small>Next topic</small><strong>{flatTopics[selectedIndex + 1]} →</strong></button>}
+              </div>
             </article>
-          </Reveal>
-        </main>
+        </div>
       </div>
 
       {typeof document !== 'undefined' ? createPortal(drawer, document.body) : drawer}

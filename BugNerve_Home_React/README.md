@@ -1,101 +1,84 @@
-# BugNerve Platform React v12
+# BugNerve
 
-A complete interactive UI prototype for BugNerve with the public website plus four role-aware application areas.
+BugNerve is an AI-powered bug triage and decision-support platform designed
+to help software teams analyze, prioritize, detect, assign, and track software
+bugs more efficiently.
 
-## Run locally
+The platform combines traditional bug management with Artificial Intelligence,
+Natural Language Processing, Machine Learning, repository history analysis,
+and external integrations.
 
-```bash
-npm install
-npm run dev
-```
+## Core Capabilities
 
-Open:
+- Bug reporting and lifecycle management
+- Severity prediction
+- Priority prediction
+- Component prediction
+- Duplicate bug detection
+- Developer recommendation
+- Explainable AI recommendations
+- Human-in-the-loop triage review
+- GitHub and GitLab repository integration
+- Jira issue synchronization
+- Analytics and reporting
 
-```text
-http://localhost:5173/app
-```
+## Human-in-the-Loop
 
-`/app` is the demo launcher. It lists every role and every inner page route.
+AI recommendations are advisory.
 
-## Main role URLs
+The Team Leader remains responsible for reviewing, accepting, modifying,
+or rejecting AI-generated recommendations before a bug is assigned.
 
-```text
-/admin
-/team-leader
-/developer
-/tester
-```
+## Technology Stack
 
-Every sidebar item is a real React Router page.
+### Frontend
+- React.js
 
-### Admin / Owner
+### Backend
+- ASP.NET Core Web API
+- JWT Authentication
+- Spring Boot
+- use MicroServices
+### AI Service
+- Python
+- Scikit-learn
+- NLP / Sentence Embeddings
 
-```text
-/admin
-/admin/projects
-/admin/team
-/admin/integrations
-/admin/billing
-/admin/audit
-/admin/analytics
-/admin/settings
-```
+### Database
+- PostgreSQL
 
-### Team Leader
+### Integrations
+- GitHub
+- GitLab
+- Jira
 
-```text
-/team-leader
-/team-leader/bugs
-/team-leader/ai-triage
-/team-leader/board
-/team-leader/team
-/team-leader/repositories
-/team-leader/integrations
-/team-leader/analytics
-/team-leader/bugs/BUG-1248
-```
+### Infrastructure
+- Docker
+- GitHub Actions / CI/CD
 
-### Developer
+## Repositories
 
-```text
-/developer
-/developer/bugs
-/developer/board
-/developer/repositories
-/developer/activity
-/developer/insights
-/developer/bugs/BUG-1248
-```
+- bugnerve-frontend
+- bugnerve-backend
+- bugnerve-ai
+- bugnerve-docs
 
-### Tester
+## Documentation
 
-```text
-/tester
-/tester/report-bug
-/tester/my-bugs
-/tester/verification
-/tester/bugs
-/tester/activity
-/tester/bugs/BUG-1248
-```
+- Requirements.md
+- Architecture_Design.md
+- Database_Schema.md
+- AI_ML_Pipeline.md
+- API Documentation — Swagger / Postman
 
-## Prototype features
+## Project Status
 
-- React Icons throughout the application navigation and actions.
-- Role-specific navigation and dashboards.
-- Functional global Create Bug modal.
-- Tester full-page bug report flow.
-- Team Leader AI Triage review flow.
-- Developer insight / repository context pages.
-- Tester verification Pass / Fail / Reopen flow.
-- Admin plan, members, integrations, audit and settings pages.
-- Shareable role/page URLs.
-- `Explain page` study drawer on every structured inner page and role dashboard.
-- Dark + light themes.
-- Responsive sidebar / mobile navigation.
+BugNerve is currently under active development as a graduation project.
 
-## Important prototype rule
+Documentation and system requirements are updated incrementally throughout
+the Agile development process.
 
-The role URLs are intentionally open for design review and supervisor demos. In production, the backend must authorize routes using workspace membership, project membership and permissions. A user typing `/admin` must never become an Admin.
+## License
 
-See `SYSTEM_GUIDE.md` for the project flow and page responsibilities.
+MIT License
+Copyright (c) 2026 BugNerve Team

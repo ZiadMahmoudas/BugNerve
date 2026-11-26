@@ -1,9 +1,9 @@
-import { FiArrowUpRight } from 'react-icons/fi'
+import RollingLabel from './RollingLabel'
 import { Link } from 'react-router-dom'
 
 export default function Button({ children, href = '#', variant = 'primary', icon = true, className = '', onClick }) {
   const classes = `btn btn--${variant} ${className}`.trim()
-  const content = <><span>{children}</span>{icon && <FiArrowUpRight aria-hidden="true" />}</>
+  const content = <RollingLabel icon={icon}>{children}</RollingLabel>
 
   if (href.startsWith('/') && !href.startsWith('//')) {
     return <Link to={href} className={classes} onClick={onClick}>{content}</Link>

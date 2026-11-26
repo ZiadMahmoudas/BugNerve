@@ -2,31 +2,24 @@ import { useEffect } from 'react'
 
 export default function useRevealObserver(key = '') {
   useEffect(() => {
+    let observer
+    const media = window.matchMedia('(prefers-reduced-motion: reduce)')
     const frame = requestAnimationFrame(() => {
+      if (media.matches || !('IntersectionObserver' in window)) return
       const nodes = [...document.querySelectorAll('[data-reveal]')]
-      nodes.forEach(node => node.classList.add('reveal-ready'))
-
-      const observer = new IntersectionObserver(
-        entries => {
-          entries.forEach(entry => {
-            // Reversible observer: entering reveals, leaving resets the element so
-            // scrolling back produces the reverse/re-entry animation naturally.
-            entry.target.classList.toggle('is-visible', entry.isIntersecting)
-          })
-        },
-        {
-          threshold: [0, 0.12, 0.35],
-          rootMargin: '-4% 0px -9% 0px',
-        },
-      )
-
-      nodes.forEach(node => observer.observe(node))
-      window.__bugnerveRevealObserver = observer
+      const isHome = node => Boolean(node.closest('.ed-home'))
+      observer = new IntersectionObserver(entries => {
+        entries.forEach(({target, isIntersecting}) => {
+          if (!isIntersecting) return
+          target.classList.add(isHome(target) ? 'ed-entered' : 'is-visible')
+          observer.unobserve(target)
+        })
+      }, { threshold: 0, rootMargin: '0px 0px -3% 0px' })
+      nodes.forEach(node => {
+        node.classList.add(isHome(node) ? 'bn-reveal-ready' : 'reveal-ready')
+        observer.observe(node)
+      })
     })
-
-    return () => {
-      cancelAnimationFrame(frame)
-      window.__bugnerveRevealObserver?.disconnect?.()
-    }
+    return () => { cancelAnimationFrame(frame); observer?.disconnect() }
   }, [key])
 }

@@ -36,7 +36,7 @@ import ReportBugPage from './app/pages/tester/ReportBugPage'
 import VerificationPage from './app/pages/tester/VerificationPage'
 
 function ThemeRoot() {
-  const [theme, setTheme] = useState(() => localStorage.getItem('bugnerve-theme') || 'dark')
+  const [theme, setTheme] = useState(() => localStorage.getItem('bugnerve-theme') === 'dark' ? 'dark' : 'light')
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme

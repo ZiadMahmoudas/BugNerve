@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { Outlet, useLocation } from 'react-router-dom'
 import Navbar from './Navbar'
 import Footer from './Footer'
+import PublicTools from './PublicTools'
 import useLenis from '../../hooks/useLenis'
 import useRevealObserver from '../../hooks/useRevealObserver'
 
@@ -11,7 +12,7 @@ export default function PublicLayout({ theme, onToggleTheme }) {
   useRevealObserver(location.pathname)
 
   useEffect(() => {
-    window.scrollTo(0, 0)
+    if (window.__bnLenis) window.__bnLenis.scrollTo(0, { immediate: true, force: true }); else window.scrollTo(0, 0)
   }, [location.pathname])
 
   return (
@@ -21,6 +22,7 @@ export default function PublicLayout({ theme, onToggleTheme }) {
         <Outlet />
       </main>
       <Footer />
+      <PublicTools />
     </div>
   )
 }

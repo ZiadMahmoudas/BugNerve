@@ -100,7 +100,7 @@ export default function AppShell({ role, setRole, children, theme, onToggleTheme
             <FiSearch/><span>Search bugs, commits, developers...</span><kbd><FiCommand/> K</kbd>
           </button>
           <div className="app-topbar__actions">
-            <span className="app-service"><i/> AI online</span>
+            <span className="app-service app-service--jira"><i/> Jira sync</span><span className="app-service app-service--github"><i/> GitHub</span>
             <button className="app-icon-btn" title="Notifications"><FiBell/><small>2</small></button>
             <button className="app-create" onClick={() => setCreateOpen(true)}><FiPlus/> <span>Create bug</span></button>
             <button className="app-theme-mini" onClick={onToggleTheme} title="Toggle theme">{theme === 'dark' ? <FiSun/> : <FiMoon/>}</button>
@@ -108,7 +108,7 @@ export default function AppShell({ role, setRole, children, theme, onToggleTheme
         </header>
 
         <div className="app-demo-bar">
-          <div><FiZap/><span><b>Interactive role prototype</b> — every sidebar item is a real route you can open and share.</span></div>
+          <div><FiZap/><span><b>{info.label} workspace</b> — connected bug data, code context, and team decisions.</span></div>
           <div className="app-demo-bar__controls">
             {pageGuide && <button className="copy-demo-link guide-button" onClick={() => setStudyOpen(true)}><FiBookOpen/> Explain page</button>}
             <button className="copy-demo-link" onClick={copyRoute}>{copied ? <FiCheck/> : <FiCopy/>}{copied ? 'Copied' : 'Copy link'}</button>
