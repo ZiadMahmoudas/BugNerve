@@ -8,6 +8,7 @@ import DeveloperIntelligencePage from './pages/DeveloperIntelligencePage'
 import IntegrationsPage from './pages/IntegrationsPage'
 import HowItWorks from './pages/HowItWorks'
 import About from './pages/About'
+import TeamProfile from './pages/TeamProfile'
 import Contact from './pages/Contact'
 import PricingPage from './pages/PricingPage'
 import Docs from './pages/Docs'
@@ -58,6 +59,7 @@ function ThemeRoot() {
         <Route path="/how-it-works" element={<HowItWorks />} />
         <Route path="/pricing" element={<PricingPage />} />
         <Route path="/about" element={<About />} />
+        <Route path="/team/:memberSlug" element={<TeamProfile />} />
         <Route path="/contact" element={<Contact />} />
         <Route path="/docs" element={<Docs />} />
         <Route path="/privacy" element={<LegalPage title="Privacy Policy" />} />

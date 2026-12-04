@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom'
 import mark from '../../assets/bugnerve-brand-mark.png'
 
 export default function Brand({ compact = false, href = '/', className = '' }) {
-  const classes = `brand brand--v6 ${compact ? 'brand--compact' : ''} ${className}`.trim()
+  const classes = `brand brand--lockup ${compact ? 'brand--compact' : ''} ${className}`.trim()
 
   return (
     <Link className={classes} to={href} aria-label="BugNerve home">

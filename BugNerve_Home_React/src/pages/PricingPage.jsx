@@ -3,7 +3,7 @@ import { FiArrowUpRight, FiCheck, FiChevronDown, FiGitBranch, FiMinus, FiPlus, F
 import { SiGithub, SiJira } from 'react-icons/si'
 import ClosingCTA from '../components/marketing/ClosingCTA'
 import Button from '../components/ui/Button'
-import './pricing-only.css'
+import './pricing.css'
 
 // Existing Free / Pro entitlements, grouped for easier comparison.
 const groups = [
@@ -75,7 +75,7 @@ function Integrations() {
   </div></section>
 }
 function Faq(){return <section className="bp-section bp-faq"><div className="container"><Heading eyebrow="Questions" title="Pricing FAQs" text="Everything you need to know about choosing a plan."/><div className="bp-faq-list">{faqs.map(([q,a])=><details key={q}><summary>{q}<FiPlus className="bp-faq-plus" aria-hidden="true"/><FiMinus className="bp-faq-minus" aria-hidden="true"/></summary><p>{a}</p></details>)}</div></div></section>}
-export default function PricingPage(){return <div className="bp-pricing-only">
+export default function PricingPage(){return <div className="pricing-screen">
   <section className="bp-hero" aria-labelledby="bp-title"><div className="container bp-hero-inner"><span className="bp-kicker">Pricing / BugNerve</span><div className="bp-trial"><FiZap aria-hidden="true"/> 14-day Pro trial with every new workspace</div><h1 id="bp-title">Start with the workflow.<br/><span>Grow with intelligence.</span></h1><p>Choose the capabilities your engineering team needs. Start free, explore Pro for 14 days, and keep your team roles unchanged.</p><div className="bp-hero-actions"><Button href="#plans">Explore plans</Button><Button href="#compare-plans" variant="ghost">Compare features</Button></div><div className="bp-hero-promises"><span><FiCheck/> Core workflow on Free</span><span><FiShield/> Human-led decisions</span><span><FiUsers/> Same team permissions</span></div></div></section>
   <PlanCards/><Comparison/><Integrations/><Faq/><ClosingCTA title="Try the complete BugNerve experience for 14 days."/>
 </div>}

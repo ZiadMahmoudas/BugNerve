@@ -1,12 +1,12 @@
-import { useMemo, useState } from 'react'
-import { FaGithub, FaGitlab, FaJira } from 'react-icons/fa'
-import { FcGoogle } from 'react-icons/fc'
+import { useEffect, useState } from 'react'
+import { SiGithub, SiJira } from 'react-icons/si'
 import {
   FiArrowLeft,
   FiArrowRight,
   FiBriefcase,
   FiCheckCircle,
   FiChevronDown,
+  FiInfo,
   FiKey,
   FiLock,
   FiMail,
@@ -39,19 +39,34 @@ const roleOptions = [
   },
 ]
 
+const providers = [
+  { name: 'GitHub', Icon: SiGithub, message: 'GitHub sign-in will be available once authentication is connected.' },
+  { name: 'Jira', Icon: SiJira, message: 'Jira sign-in will use your Atlassian account once authentication is connected.' },
+]
+
 export default function AuthPage({ mode = 'login', theme, onToggleTheme }) {
   const register = mode === 'register'
-  const [showSuccess, setShowSuccess] = useState(false)
+  const [feedback, setFeedback] = useState(null)
   const [setupMode, setSetupMode] = useState('create')
   const [primaryRole, setPrimaryRole] = useState('team-leader')
 
-  const selectedRole = useMemo(
-    () => roleOptions.find(role => role.value === primaryRole) ?? roleOptions[0],
-    [primaryRole],
-  )
+  const selectedRole = roleOptions.find(role => role.value === primaryRole) ?? roleOptions[0]
+
+  useEffect(() => {
+    setFeedback(null)
+  }, [mode])
+
+  function handleSubmit(event) {
+    event.preventDefault()
+    setFeedback({ type: 'success', message: 'Demo flow submitted successfully.' })
+  }
+
+  function handleProvider(provider) {
+    setFeedback({ type: 'info', message: provider.message })
+  }
 
   return (
-    <section className="auth-page auth-page--v6">
+    <section className="auth-page auth-page--workspace">
       <div
         className="auth-page__visual"
         style={{
@@ -60,7 +75,7 @@ export default function AuthPage({ mode = 'login', theme, onToggleTheme }) {
       >
         <Brand href="/" />
 
-        <div className="auth-page__visual-copy auth-page__visual-copy--v6">
+        <div className="auth-page__visual-copy auth-page__visual-copy--workspace">
           <span>{register ? 'START YOUR BUGNERVE WORKSPACE' : 'WELCOME BACK TO BUGNERVE'}</span>
           <h2>
             {register
@@ -72,15 +87,6 @@ export default function AuthPage({ mode = 'login', theme, onToggleTheme }) {
               ? 'Create the workspace, choose how you contribute, then invite the rest of the team. Workspace access and project roles stay clear from day one.'
               : 'Your bugs, AI triage decisions, repository context, and team activity stay connected in one focused workspace.'}
           </p>
-
-          {register && (
-            <div className="auth-role-map auth-role-map--v6">
-              <div><b>Owner / Admin</b><span>Workspace, billing, members & integrations</span></div>
-              <div><b>Team Leader</b><span>Reviews AI, prioritizes & assigns</span></div>
-              <div><b>Developer</b><span>Works on assigned bugs & links code</span></div>
-              <div><b>Tester</b><span>Reports issues & verifies fixes</span></div>
-            </div>
-          )}
         </div>
       </div>
 
@@ -91,7 +97,7 @@ export default function AuthPage({ mode = 'login', theme, onToggleTheme }) {
         </div>
 
         <Reveal direction="right" className="auth-reveal">
-          <form className="auth-card auth-card--v6" onSubmit={e => { e.preventDefault(); setShowSuccess(true) }}>
+          <form className="auth-card auth-card--workspace" onSubmit={handleSubmit}>
             <div className="auth-card__mobile-brand"><Brand /></div>
             <span>{register ? 'CREATE ACCOUNT' : 'SIGN IN'}</span>
             <h1>{register ? 'Create your BugNerve account' : 'Sign in to your workspace'}</h1>
@@ -145,7 +151,7 @@ export default function AuthPage({ mode = 'login', theme, onToggleTheme }) {
             {register && <label><span>Confirm password</span><div><FiLock /><input type="password" placeholder="••••••••" /></div></label>}
 
             {register && (
-              <div className="role-explainer role-explainer--v6">
+              <div className="role-explainer role-explainer--workspace">
                 <strong>{setupMode === 'create' ? 'Role choice personalizes your first project' : 'Your invitation controls project permissions'}</strong>
                 <p>
                   {setupMode === 'create'
@@ -162,29 +168,26 @@ export default function AuthPage({ mode = 'login', theme, onToggleTheme }) {
 
             <div className="auth-divider"><span>or continue with</span></div>
             <div className="oauth-grid">
-              <button className="oauth-btn" type="button"><FaGithub /> GitHub</button>
-              <button className="oauth-btn oauth-btn--google" type="button"><FcGoogle /> Google</button>
+              {providers.map(provider => (
+                <button
+                  key={provider.name}
+                  className={`oauth-btn oauth-btn--${provider.name.toLowerCase()}`}
+                  type="button"
+                  onClick={() => handleProvider(provider)}
+                >
+                  <provider.Icon aria-hidden="true" /> {provider.name}
+                </button>
+              ))}
             </div>
 
-            {register && setupMode === 'create' && (
-              <div className="auth-integrations auth-integrations--v6">
-                <div className="auth-integrations__head">
-                  <div>
-                    <small>CONNECT AFTER SIGNUP</small>
-                    <strong>Engineering integrations</strong>
-                  </div>
-                  <span>Optional during onboarding</span>
+            <div className="auth-feedback" role="status" aria-live="polite">
+              {feedback && (
+                <div className={feedback.type === 'success' ? 'auth-success' : 'auth-notice'}>
+                  {feedback.type === 'success' ? <FiCheckCircle aria-hidden="true" /> : <FiInfo aria-hidden="true" />}
+                  <span>{feedback.message}</span>
                 </div>
-                <div className="auth-integration-grid">
-                  <span><FaGithub /><b>GitHub</b><small>Repositories & commits</small></span>
-                  <span><FaGitlab /><b>GitLab</b><small>Repos & merge activity</small></span>
-                  <span><FaJira /><b>Jira</b><small>Issue & workflow sync</small></span>
-                </div>
-                <p>Jira is connected as a workspace integration after signup; it is not used to choose a project role.</p>
-              </div>
-            )}
-
-            {showSuccess && <div className="auth-success"><FiCheckCircle />Demo flow submitted successfully.</div>}
+              )}
+            </div>
 
             <div className="auth-switch">
               {register ? 'Already have an account?' : 'New to BugNerve?'} <Link to={register ? '/login' : '/register'}>{register ? 'Sign in' : 'Create account'}</Link>

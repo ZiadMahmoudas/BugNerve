@@ -1,0 +1,443 @@
+/* Shared tokens, final cascade. All layout dimensions are theme-independent. */
+
+:root {
+  --ui-bg: #f5f7fa;
+  --ui-surface: #ffffff;
+  --ui-soft: #f0f4f9;
+  --ui-border: #dce4ee;
+  --ui-text: #17283f;
+  --ui-muted: #53677f;
+  --ui-accent: #0752c8;
+  --ui-selected: #e7effd;
+  --ui-hover: #eaf0f8;
+  --ui-blue-button: #0752c8;
+  --ui-on-blue: #fff;
+}
+
+html[data-theme=dark] {
+  --ui-surface: #111c2e;
+  --ui-soft: #162338;
+  --ui-border: #2c3d55;
+  --ui-text: #edf3fc;
+  --ui-muted: #aebed0;
+  --ui-accent: #8dbbff;
+  --ui-selected: #203a5b;
+  --ui-hover: #1c2c43;
+  --ui-blue-button: #0752c8;
+  --ui-on-blue: #fff;
+  --bn-site-bg: #0b1220;
+  --bn-site-surface: #111c2e;
+  --bn-site-surface-2: #162338;
+  --bn-site-text: #edf3fc;
+  --bn-site-muted: #aebed0;
+  --bn-site-line: #2c3d55;
+  --bn-site-nav: #0b1220;
+  --bn-site-nav-text: #edf3fc;
+  --bn-site-cream: #111c2e;
+  --bn-site-lavender: #111c2e;
+  --bn-site-mint: #111c2e;
+}
+
+/* Navbar active button, menu, CTA and icons: no white pill with white text. */
+
+html .bn-nav-shell, html .bn-mega, html .bn-mobile-menu__panel {
+  background: var(--ui-surface) !important;
+  color: var(--ui-text) !important;
+  border-color: var(--ui-border) !important;
+}
+
+html .bn-nav__primary>a,html .bn-nav__primary>button,html .bn-nav__docs,html .bn-nav__signin {
+  color: var(--ui-text) !important;
+}
+
+html .bn-nav__primary>button.is-active,html .bn-nav__primary>a.is-active,html .bn-nav__primary>button:hover,html .bn-nav__primary>a:hover {
+  background: var(--ui-selected) !important;
+  color: var(--ui-accent) !important;
+}
+
+html .bn-nav__signin {
+  background: var(--ui-soft) !important;
+  color: var(--ui-text) !important;
+}
+
+html .bn-mega__links i {
+  background: var(--ui-selected) !important;
+  color: var(--ui-accent) !important;
+}
+
+html .bn-mega__feature {
+  background: var(--ui-soft) !important;
+  color: var(--ui-text) !important;
+  border: 1px solid var(--ui-border);
+}
+
+html .bn-mega__feature h3,html .bn-mega__feature b {
+  color: var(--ui-text) !important;
+}
+
+html .bn-mega__feature p {
+  color: var(--ui-muted) !important;
+}
+
+html .bn-mega__feature>span,html .bn-mega__intro>span {
+  color: var(--ui-accent) !important;
+}
+
+html .bn-nav .btn--primary,html .bn-nav__signup {
+  background: var(--ui-blue-button) !important;
+  border-color: var(--ui-blue-button) !important;
+  color: white !important;
+}
+
+/* Editorial: preserve the light rhythm; dark uses a coherent navy family. */
+
+html[data-theme=dark] .ed-home {
+  --ed-bg: var(--ui-bg);
+  --ed-soft: var(--ui-surface);
+  --ed-ink: var(--ui-text);
+  --ed-muted: var(--ui-muted);
+  --ed-panel: var(--ui-surface);
+  --ed-panel-soft: var(--ui-soft);
+  --ed-panel-text: var(--ui-text);
+  --ed-panel-muted: var(--ui-muted);
+  --ed-panel-border: var(--ui-border);
+  --ed-line: var(--ui-border);
+  --ed-blue: var(--ui-accent);
+  --ed-sand: var(--ui-surface);
+  --ed-mint: var(--ui-surface);
+}
+
+html[data-theme=dark] .ed-home :is(.ed-intro-band,.ed-modes,.ed-final,.ed-journey,.ed-trust,.ed-report,.ed-insights,.ed-faq) {
+  background: var(--ui-bg);
+  color: var(--ui-text);
+  border-top: 1px solid var(--ui-border);
+}
+
+html[data-theme=dark] .ed-home :is(.ed-intro-band,.ed-modes,.ed-final) p {
+  color: var(--ui-muted);
+}
+
+html[data-theme=dark] .ed-home :is(.ed-card--ink,.ed-card--blue,.ed-card--paper,.ed-card--sand,.ed-card--mint) {
+  background: var(--ui-surface);
+  color: var(--ui-text);
+  border: 1px solid var(--ui-border);
+}
+
+html[data-theme=dark] .ed-home .ed-hero-ticket,html[data-theme=dark] .ed-home .ed-trust-stamp {
+  background: var(--ui-surface);
+  color: var(--ui-text);
+  border: 1px solid var(--ui-border);
+}
+
+html[data-theme=dark] .ed-home .ed-hero-ticket small {
+  color: var(--ui-muted);
+}
+
+html[data-theme=dark] .ed-home .ed-mosaic-caption {
+  background: var(--ui-soft);
+  color: var(--ui-text);
+}
+
+html[data-theme=dark] .ed-home .ed-ribbon--0 {
+  background: #173a65;
+  color: #d9eaff;
+}
+
+html[data-theme=dark] .ed-home .ed-ribbon--1 {
+  background: #111c2e;
+  color: #edf3fc;
+}
+
+html[data-theme=dark] .ed-home .ed-ribbon {
+  border-block: 1px solid var(--ui-border);
+}
+
+html[data-theme=dark] .ed-home .ed-final .ed-btn--secondary {
+  border-color: var(--ui-text);
+  color: var(--ui-text);
+}
+
+html[data-theme=dark] .ed-home .ed-final .ed-btn--primary {
+  background: var(--ui-blue-button);
+  border-color: var(--ui-blue-button);
+  color: white;
+}
+
+html[data-theme=dark] .pp-band--blue,html[data-theme=dark] .pp-band--navy {
+  background: var(--ui-bg) !important;
+  color: var(--ui-text) !important;
+}
+
+/* Keep requested motion obvious and never hide content if observer fails. */
+
+.ed-home .ed-marquee {
+  padding-block: 36px;
+  margin: 0;
+}
+
+.ed-home .ed-journey-list {
+  gap: 24px;
+  max-width: 1100px;
+  margin-inline: auto;
+}
+
+.ed-home .ed-journey-card {
+  min-height: 360px;
+  border-radius: 12px;
+  grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+}
+
+.ed-home .ed-journey-card>.ed-photo {
+  min-height: 360px;
+}
+
+.ed-home [data-reveal] {
+  opacity: 1 !important;
+  filter: none !important;
+  transform: none;
+}
+
+.ed-home [data-reveal].ed-entered {
+  animation: bn-card-enter .65s cubic-bezier(.2,.75,.3,1) both;
+}
+
+@keyframes bn-card-enter {
+  from {
+    opacity: .45;
+    transform: translateY(24px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.bn-back-top,.bn-help-toggle {
+  z-index: 1000;
+  bottom: max(24px,env(safe-area-inset-bottom));
+}
+
+.bn-help-panel {
+  z-index: 1001;
+}
+
+/* Application: apply both themes to the complete shared shell, cards, tables and controls. */
+
+html[data-theme] .app-root {
+  background: var(--ui-bg) !important;
+  color: var(--ui-text) !important;
+}
+
+html[data-theme] .app-root :is(.app-sidebar,.app-topbar,.app-demo-bar,.app-panel,.app-metric,.page-panel,.stat-card,.scenario-card,.app-workspace,.app-user-mini,.app-search,.app-icon-btn,.app-theme-mini,.app-mobile-menu,.role-switcher__trigger,.role-switcher__menu,.app-profile-popover,.study-drawer,.kanban-column,.kanban-card,.integration-app-card,.triage-queue-card,.report-checklist,.triage-queue-table-card,.triage-queue-side>section,.triage-queue-stats article,.triage-queue-chart-card,.triage-queue-outcome,.secondary,.date-chip) {
+  background: var(--ui-surface) !important;
+  color: var(--ui-text) !important;
+  border-color: var(--ui-border) !important;
+  box-shadow: none;
+}
+
+html[data-theme] .app-root :is(.app-service,.app-search kbd,.app-demo-bar__controls>button,.role-switcher__menu>button:hover,.triage-queue-bottom-grid,.triage-queue-recommend,.triage-queue-tags span,.triage-queue-person i,.triage-queue-table-card>header button,.triage-queue-side-actions button,.file-drop,.submission-checklist,.resolved-summary,.smart-card,.triage-developer,.triage-predictions span,.integration-flow span,.app-workspace__logo,.app-avatar) {
+  background: var(--ui-soft) !important;
+  color: var(--ui-text) !important;
+  border-color: var(--ui-border) !important;
+}
+
+html[data-theme] .app-root :is(.app-sidebar__nav a,.app-sidebar__nav a i,.app-sidebar__bottom>a,.app-sidebar__label,.app-workspace small,.app-user-mini small,.app-page-head p,.app-metric__label,.app-metric__note,.app-panel__head span,.panel-copy,.panel-muted,.role-switcher__trigger small,.role-switcher__menu small,.role-switcher__caption,.role-switcher__menu p,.app-demo-bar>div:first-child,.triage-queue-head p,.triage-queue-stats span,.triage-queue-table th,.triage-queue-table td,.triage-queue-table td small,.triage-queue-side>section>p,.triage-queue-side header small,.triage-queue-analysis dt,.triage-queue-recommend small,.triage-queue-recommend em,.triage-queue-activity p,.triage-queue-activity p small) {
+  color: var(--ui-muted) !important;
+}
+
+html[data-theme] .app-root :is(.app-metric__value,.app-panel__head h2,.app-panel__head h3,.app-demo-bar b,.role-switcher__trigger b,.role-switcher__menu b,.role-switcher__menu>button,.my-work-list strong,.verification-list strong,.issue-cell span,.member-cell b,.stat-card b,.triage-queue-table td strong,.triage-queue-analysis dd,.triage-queue-analysis p b,.study-drawer header h3,.study-drawer section>span) {
+  color: var(--ui-text) !important;
+}
+
+html[data-theme] .app-root :is(.app-sidebar__nav a.is-active,.app-sidebar__nav a:hover,.triage-queue-table tr.is-selected td,.triage-queue-status,.triage-queue-side>section>header>span) {
+  background: var(--ui-selected) !important;
+  color: var(--ui-accent) !important;
+}
+
+html[data-theme] .app-root :is(.app-sidebar__nav a.is-active i,.app-page-eyebrow,.text-action,.app-panel__head>button,.my-work-list span b,.triage-queue-table td>b,.triage-queue-head>div:first-child>span) {
+  color: var(--ui-accent) !important;
+}
+
+html[data-theme] .app-root :is(.app-table th,.app-table td,.my-work-list>a,.my-work-list>button,.verification-list>a,.verification-list>button,.page-panel__head,.triage-queue-table th,.triage-queue-table td,.triage-queue-table-card>header,.triage-queue-activity p,.activity-day article,.attachment-row,.ownership-list p) {
+  border-color: var(--ui-border) !important;
+}
+
+html[data-theme] .app-root :is(input:not([type=checkbox]):not([type=radio]),textarea,select) {
+  background: var(--ui-soft) !important;
+  color: var(--ui-text) !important;
+  border-color: var(--ui-border) !important;
+}
+
+html[data-theme] .app-root :is(.triage-queue-donut:before,.fake-donut:before,.trial-ring:before) {
+  background: var(--ui-surface) !important;
+}
+
+html[data-theme] .app-root .app-service--github i {
+  background: var(--ui-muted);
+}
+
+html[data-theme] .app-root .app-content {
+  width: 100%;
+}
+
+.app-root .app-metric__label,.app-root .app-metric__note {
+  font-size: 13px !important;
+}
+
+.app-root .app-sidebar__nav a,.app-root .app-sidebar__nav button {
+  font-size: 14px !important;
+}
+
+.app-root .app-page-head p,.app-root .panel-copy {
+  font-size: 14px !important;
+}
+
+.app-root .my-work-list span strong,.app-root .verification-list span strong {
+  font-size: 14px !important;
+}
+
+.app-root .app-table th,.app-root .app-table td,.app-root .triage-queue-table td,.app-root .triage-queue-table th {
+  font-size: 13px !important;
+}
+
+.app-root .triage-queue-table td strong,.app-root .triage-queue-side>section>p,.app-root .triage-queue-analysis dl>div,.app-root .triage-queue-recommend b {
+  font-size: 13px !important;
+}
+
+.app-root .triage-queue-table td small,.app-root .triage-queue-status,.app-root .triage-queue-activity p,.app-root .triage-queue-stats span,.app-root .triage-queue-stats small {
+  font-size: 11px !important;
+}
+
+.app-root .triage-queue-side h2,.app-root .triage-queue-table-card h2 {
+  font-size: 16px !important;
+}
+
+.app-root .triage-queue-side h3 {
+  font-size: 15px !important;
+}
+
+.app-root .triage-queue-side-actions button,.app-root .triage-queue-recommend button,.app-root .triage-queue-head button {
+  font-size: 12px !important;
+}
+
+.app-root .triage-queue-table-card,.app-root .triage-queue-side {
+  min-width: 0;
+}
+
+@media (max-width:1100px) {
+  html[data-theme] .app-root {
+    grid-template-columns: minmax(0,1fr) !important;
+  }
+
+  .app-root .app-content {
+    padding: 24px 20px 50px !important;
+  }
+}
+
+@media (max-width:700px) {
+  .ed-home .ed-journey-card {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+
+  .ed-home .ed-journey-card>.ed-photo {
+    min-height: 230px;
+  }
+
+  .bn-back-top,.bn-help-toggle {
+    bottom: 16px;
+  }
+
+  .app-root .app-content {
+    padding: 20px 14px 45px !important;
+  }
+
+  .app-root .app-search {
+    min-width: 0 !important;
+  }
+
+  .app-root .app-topbar {
+    gap: 8px !important;
+    padding-inline: 12px !important;
+  }
+
+  .app-root .app-search span {
+    display: none;
+  }
+
+  .app-root .app-search kbd {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion:reduce) {
+  .ed-home [data-reveal].ed-entered {
+    animation: none;
+  }
+
+  .ed-home .ed-ribbon-track {
+    animation: none !important;
+  }
+}
+
+/* Keep the integration preview dark as well, without changing its dimensions. */
+
+html[data-theme=dark] .ed-mode-art {
+  background: var(--ui-surface);
+  color: var(--ui-text);
+}
+
+html[data-theme=dark] .ed-mode-flow>div,html[data-theme=dark] .ed-mode-icon {
+  background: var(--ui-soft);
+  color: var(--ui-text);
+}
+
+html[data-theme=dark] .ed-mode-flow b {
+  color: var(--ui-muted);
+}
+
+html[data-theme=dark] .ed-mode-icon {
+  color: var(--ui-accent);
+}
+
+html[data-theme=dark] .ed-tabs button {
+  color: var(--ui-muted);
+  border-color: var(--ui-border);
+}
+
+html[data-theme=dark] .ed-tabs button.is-active {
+  color: var(--ui-text);
+}
+
+html[data-theme=dark] .ed-home .ed-final-icon {
+  background: var(--ui-soft);
+  color: var(--ui-accent);
+}
+
+html[data-theme=dark] .ed-home .ed-chart {
+  background: var(--ui-surface);
+  color: var(--ui-text);
+}
+
+html[data-theme] .app-root .triage-queue-donut::before,html[data-theme] .app-root .fake-donut::before,html[data-theme] .app-root .trial-ring::before {
+  background: var(--ui-surface) !important;
+}
+
+.app-root .scenario-card p,.app-root .activity-lines p,.app-root .expertise-list span {
+  color: var(--ui-muted) !important;
+}
+
+/* Identical box geometry across themes. */
+
+.ed-home :is(.ed-intro-band,.ed-modes,.ed-final,.ed-journey,.ed-trust,.ed-report,.ed-insights,.ed-faq) {
+  border-top: 1px solid transparent;
+}
+
+.ed-home .ed-journey-card,.ed-home .ed-hero-ticket,.ed-home .ed-trust-stamp {
+  border: 1px solid transparent;
+}
+
+.ed-home .ed-ribbon {
+  border-block: 1px solid transparent;
+}
