@@ -38,8 +38,8 @@ export default function About() {
     <section className="team-section team-wrap" id="makers">
       <div className="team-mono team-blue">01 / The makers</div>
       <Reveal className="team-section-heading"><h2>Six people.<br/>One nervous system.</h2><p>Six contributors, one shared mission: a clearer, more connected bug resolution workflow. Meet the people behind the product, one profile at a time.</p></Reveal>
-      <div className="team-count team-mono"><span className="team-count-mark"><i/><strong>The team / 06</strong></span><span>Select a portrait to explore ↗</span></div>
-      <div className="team-grid">{teamMembers.map((member,index) => <TeamCard key={member.slug} member={member} index={index} total={teamMembers.length}/>)}</div>
+      <div className="team-count team-mono"><span className="team-count-mark"><i/><strong>The team</strong></span><span>Select a portrait to explore ↗</span></div>
+      <div className="team-grid">{teamMembers.map(member => <TeamCard key={member.slug} member={member}/>)}</div>
       <div className="team-note"><span>BugNerve / Team directory</span><span>Additional contributor details will be added when confirmed.</span></div>
     </section>
     <section className="team-manifesto" id="approach"><div className="team-wrap"><div className="team-mono team-manifesto-label">02 / What we believe</div><Reveal><h2>AI recommends.<br/><em>People decide.</em></h2></Reveal><Reveal className="team-principles">{principles.map(([label,title,copy],i) => <div key={label}><span className="team-mono team-manifesto-label">0{i+1} — {label}</span><h3>{title}</h3><p>{copy}</p></div>)}</Reveal></div></section>

@@ -33,11 +33,11 @@ export const teamMembers = [
   },
   {
     slug: 'backend-developer',
-    name: 'Omar Salah',
+    name: 'omar salah',
     role: 'Backend Developer',
     discipline: 'Backend engineering',
     photo: backendPortrait,
-    position: '50% 35%',
+    position: '50% 22%',
     bio: 'Part of the backend workstream for BugNerve. This profile will be completed with the contributor’s name, experience and confirmed responsibilities.',
     pending: true,
     workstream: [
